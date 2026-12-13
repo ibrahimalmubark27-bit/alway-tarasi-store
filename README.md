@@ -111,6 +111,13 @@ git remote add origin https://<YOUR_USERNAME>:<TOKEN>@github.com/<YOUR_USERNAME>
 git push -u origin main
 ```
 
+> **طريقة أسرع:** يوجد سكربت جاهز في `push-to-github.sh` ينفّذ الخيار B كاملاً
+> (يضيف الـ remote، يرفع الفرع، ثم يزيل التوكين من الإعدادات):
+>
+> ```bash
+> GITHUB_USER=اسمك GITHUB_TOKEN=ghp_xxxx ./push-to-github.sh alway-tarasi-store
+> ```
+
 > بدلاً من إظهار التوكين داخل الرابط، يمكن حفظه آمناً ثم استخدامه:
 >
 > ```bash
