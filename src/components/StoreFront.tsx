@@ -39,7 +39,7 @@ const SIZE_ROWS = [
 
 function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" className={className} role="img" aria-label="الوي التراسي">
+    <svg viewBox="0 0 48 48" className={className} role="img" aria-label="من أرض الأرز">
       <path
         fill="currentColor"
         fillRule="evenodd"
@@ -353,8 +353,8 @@ export default function StoreFront({
           <a href="#top" className="flex items-center gap-3">
             <Wordmark className="h-9 w-9 text-pomegranate" />
             <span className="leading-tight">
-              <span className="block font-display text-[19px]">الوي التراسي</span>
-              <span className="caps block text-[9px] text-stone">Al-Way Al-Tarasi</span>
+              <span className="block font-display text-[19px]">من أرض الأرز</span>
+              <span className="caps block text-[9px] text-stone">Min Ard Al Arz</span>
             </span>
           </a>
 
@@ -490,7 +490,7 @@ export default function StoreFront({
             </h2>
           </div>
           <p className="max-w-[38ch] text-[14px] leading-[1.95] text-ink-soft">
-            ستّ قطع أساسية فقط، مصوّرة كما هي. الأسعار أدناه محسوبة تلقائياً بعملة{" "}
+            ملابس يومية وأزياء الشعوب والحضارات، مصوّرة كما هي. الأسعار أدناه محسوبة تلقائياً بعملة{" "}
             <span className="text-ink">{country.nameAr}</span> ({country.currencyAr}) حسب سعر الصرف
             اليوم.
           </p>
@@ -753,8 +753,8 @@ export default function StoreFront({
               <div className="flex items-center gap-3">
                 <Wordmark className="h-11 w-11 text-marigold" />
                 <span>
-                  <span className="block font-display text-[24px]">الوي التراسي</span>
-                  <span className="caps block text-[9px] text-paper/70">Al-Way Al-Tarasi</span>
+                  <span className="block font-display text-[24px]">من أرض الأرز</span>
+                  <span className="caps block text-[9px] text-paper/70">Min Ard Al Arz</span>
                 </span>
               </div>
               <p className="mt-6 max-w-[42ch] text-[14px] leading-[2] text-paper/75">
@@ -823,7 +823,7 @@ export default function StoreFront({
           </div>
 
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 pt-6 text-[11.5px] text-paper/55">
-            <p>© 2026 الوي التراسي — جميع الحقوق محفوظة.</p>
+            <p>© 2026 من أرض الأرز — جميع الحقوق محفوظة.</p>
             <p>
               الأسعار بالعملة المحلية وقد تتغيّر بحسب سعر الصرف · الاستبدال خلال 14 يوماً · الشروط
               والأحكام

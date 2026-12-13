@@ -135,7 +135,7 @@ export const SOCIALS: Social[] = [
   },
   {
     name: "يوتيوب",
-    handle: "الوي التراسي",
+    handle: "من أرض الأرز",
     href: "https://youtube.com/@alwaytarasi",
     Icon: YouTubeIcon,
   },

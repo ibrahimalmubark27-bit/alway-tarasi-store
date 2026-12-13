@@ -67,7 +67,7 @@ export function mapProduct(row: DbProduct): Product {
   };
 }
 
-export const CATEGORIES = ["الكل", "فساتين", "أطقم", "بيجامات", "تريكو", "مواليد"] as const;
+export const CATEGORIES = ["الكل", "فساتين", "أطقم", "بيجامات", "تريكو", "مواليد", "أزياء تاريخية", "أمراء وأميرات", "أزياء آسيوية", "أزياء أوروبية", "أزياء الأمريكتين"] as const;
 
 export const MONTHS_AR = [
   "يناير",
