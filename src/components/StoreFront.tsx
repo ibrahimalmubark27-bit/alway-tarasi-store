@@ -10,7 +10,6 @@ import {
   etaFor,
   etaRange,
   formatLocal,
-  formatUsd,
 } from "@/lib/catalog";
 
 type CartLine = { slug: string; size: string; color: string; qty: number };
@@ -37,6 +36,115 @@ const SIZE_ROWS = [
   { size: "12", age: "12 سنة", height: "146 – 152", chest: "76", waist: "63" },
 ];
 
+
+/* ------------------------------ size helper ------------------------------ */
+
+const heightMax = (row: (typeof SIZE_ROWS)[number]) => Number(row.height.split("–").pop()?.trim() ?? 0);
+
+/** Pick the smallest size the child fits, from what this product comes in. */
+function suggestSize(sizes: string[], heightCm: number | null, ageYears: number | null): string | null {
+  const rows = SIZE_ROWS.filter((r) => sizes.includes(r.size));
+  if (!rows.length) return null;
+  if (heightCm) {
+    const fit = rows.find((r) => heightCm <= heightMax(r));
+    return (fit ?? rows[rows.length - 1]).size;
+  }
+  if (ageYears) {
+    const fit = rows.find((r) => Number(r.size) >= ageYears);
+    return (fit ?? rows[rows.length - 1]).size;
+  }
+  return null;
+}
+
+function SizeHelper({
+  sizes,
+  selected,
+  onPick,
+}: {
+  sizes: string[];
+  selected: string;
+  onPick: (size: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [height, setHeight] = useState("");
+  const [age, setAge] = useState("");
+  const row = SIZE_ROWS.find((r) => r.size === selected);
+  const h = Number(height) || null;
+  const a = Number(age) || null;
+  const pick = suggestSize(sizes, h, a);
+  const pickRow = SIZE_ROWS.find((r) => r.size === pick);
+  const tooBig = h !== null && pickRow !== undefined && h > heightMax(pickRow);
+
+  return (
+    <div className="mt-3">
+      {row && (
+        <p className="text-[12.5px] leading-relaxed text-ink-soft">
+          مقاس <span className="num font-semibold text-ink">{row.size}</span> يناسب عمر {row.age} · طول{" "}
+          <span className="num">{row.height}</span> سم · صدر <span className="num">{row.chest}</span> سم
+        </p>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] text-cedar underline underline-offset-4"
+      >
+        {open ? "إخفاء المساعد" : "محتار في المقاس؟ ساعدني أختار"}
+      </button>
+
+      {open && (
+        <div className="mt-3 border border-rule bg-paper-deep/50 p-4">
+          <p className="text-[12.5px] leading-relaxed text-ink-soft">
+            اكتب طول طفلك (الأدق) أو عمره، ونقترح لك المقاس المناسب من مقاسات هذا الزي.
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <label className="block">
+              <span className="text-[11.5px] text-stone">الطول (سم)</span>
+              <input
+                inputMode="numeric"
+                value={height}
+                onChange={(e) => setHeight(e.target.value.replace(/[^\d]/g, "").slice(0, 3))}
+                placeholder="مثلاً 115"
+                className="num mt-1 w-full border border-rule bg-paper px-3 py-2 text-[14px] outline-none focus:border-ink"
+              />
+            </label>
+            <label className="block">
+              <span className="text-[11.5px] text-stone">العمر (سنوات)</span>
+              <input
+                inputMode="numeric"
+                value={age}
+                onChange={(e) => setAge(e.target.value.replace(/[^\d]/g, "").slice(0, 2))}
+                placeholder="مثلاً 6"
+                className="num mt-1 w-full border border-rule bg-paper px-3 py-2 text-[14px] outline-none focus:border-ink"
+              />
+            </label>
+          </div>
+
+          {pick && (h || a) ? (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-3">
+              <p className="text-[13px] leading-relaxed">
+                المقاس المقترح: <span className="num bg-marigold px-2 py-0.5 font-semibold">{pick}</span>
+                {!h && <span className="block text-[11.5px] text-stone">للدقة أكثر اكتب الطول.</span>}
+                {tooBig && (
+                  <span className="block text-[11.5px] text-pomegranate">
+                    طفلك أطول من أكبر مقاس متوفر لهذا الزي — تواصل معنا على الواتساب.
+                  </span>
+                )}
+              </p>
+              {pick !== selected && (
+                <button type="button" onClick={() => onPick(pick)} className="btn-primary px-4 py-2 text-[12.5px]">
+                  اختر هذا المقاس
+                </button>
+              )}
+              {pick === selected && <span className="text-[12px] text-cedar">✓ هذا هو المقاس المختار</span>}
+            </div>
+          ) : null}
+        </div>
+      )}
+    </div>
+  );
+}
 
 /* ---------------------------------- mark --------------------------------- */
 
@@ -91,12 +199,9 @@ function PriceTag({
       >
         <span className="num">{formatLocal(product.priceUsd, country)}</span>
       </span>
-      <span className="flex items-center gap-2 text-[11px] text-stone">
-        <span className="num">{formatUsd(product.priceUsd)}</span>
-        {product.oldPriceUsd !== null && (
-          <s className="num text-stone">{formatLocal(product.oldPriceUsd, country)}</s>
-        )}
-      </span>
+      {product.oldPriceUsd !== null && (
+        <s className="num text-[11px] text-stone">{formatLocal(product.oldPriceUsd, country)}</s>
+      )}
     </div>
   );
 }
@@ -931,9 +1036,11 @@ export default function StoreFront({
                           }`}
                         >
                           {s}
+                          {/^\d+$/.test(s) && <span className="block text-[9.5px] opacity-70">سنوات</span>}
                         </button>
                       ))}
                     </div>
+                    <SizeHelper key={active.slug} sizes={active.sizes} selected={selSize} onPick={setSelSize} />
                   </div>
 
                   <div className="mt-8 flex items-center gap-3">
@@ -1137,7 +1244,6 @@ export default function StoreFront({
                         {shipping === 0
                           ? "التوصيل مجاني لهذا الطلب."
                           : `تبقّى ${formatLocal(country.freeOverUsd - subtotal, country)} للحصول على توصيل مجاني.`}
-                        {" "}الإجمالي بالدولار: <span className="num">{formatUsd(total)}</span>.
                       </p>
                     </div>
                   </div>
