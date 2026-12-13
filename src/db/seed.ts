@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { notInArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { countries, products, type OrderItem } from "@/db/schema";
 
@@ -146,144 +146,6 @@ const COUNTRY_ROWS: (typeof countries.$inferInsert)[] = [
 ];
 
 const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
-  {
-    slug: "dress-nar",
-    nameAr: "فستان «نار» الصيفي",
-    subtitleAr: "قطن مُمشّط بطبعة زهور صغيرة",
-    category: "فساتين",
-    fabric: "قطن مُمشّط 100%",
-    ages: "3 – 9 سنوات",
-    sizes: ["3", "4", "6", "8", "10"],
-    colors: [
-      { name: "رمّاني", hex: "#B23A2E" },
-      { name: "كريمي", hex: "#EFE3D0" },
-    ],
-    priceUsd: "24.00",
-    oldPriceUsd: "29.00",
-    image: "images/p-dress.jpg",
-    badge: "الأكثر طلباً",
-    description:
-      "فستان صيفي خفيف بقصّة واسعة قليلاً تسمح بالحركة، مصنوع من قطن مُمشّط يتنفّس ولا يحتفظ بالحرارة. أزرار خشبية صغيرة عند الظهر، وجيوب جانبية صغيرة لِما تجمعه اليد الصغيرة.",
-    care: "غسيل آلي على 30°، لا يُبيَّض، كي على حرارة منخفضة، يُجفَّف في الظل.",
-    stock: 24,
-    featured: true,
-    sort: 1,
-  },
-  {
-    slug: "set-meadow",
-    nameAr: "طقم «مرج» اليومي",
-    subtitleAr: "تيشيرت وشورت قطن جيرسيه",
-    category: "أطقم",
-    fabric: "قطن جيرسيه 100%",
-    ages: "2 – 8 سنوات",
-    sizes: ["2", "3", "4", "6", "8"],
-    colors: [
-      { name: "مصفرّ", hex: "#E8A33D" },
-      { name: "زيتوني", hex: "#5C6B4E" },
-    ],
-    priceUsd: "21.00",
-    oldPriceUsd: null,
-    image: "images/p-set.jpg",
-    badge: "جديد",
-    description:
-      "طقم يومي من قطعتين لِلّعب والمدرسة: تيشيرت بياقة مستديرة وشورت بخصر مطاطيّ لين. القماش مُغسول مسبقاً فلا ينكمش بعد الغسل الأول.",
-    care: "غسيل آلي على 30° مع ألوان متشابهة، كي متوسط، بدون تجفيف بالحرارة.",
-    stock: 32,
-    featured: true,
-    sort: 2,
-  },
-  {
-    slug: "pyjama-stripe",
-    nameAr: "بيجامة «خطّ الليل»",
-    subtitleAr: "قميص وبنطلون بخطوط مخطّطة",
-    category: "بيجامات",
-    fabric: "قطن مطفيّ 100%",
-    ages: "2 – 12 سنة",
-    sizes: ["2", "4", "6", "8", "10", "12"],
-    colors: [
-      { name: "رمّاني وكريمي", hex: "#B23A2E" },
-      { name: "أزرق ليلي", hex: "#2C4A63" },
-    ],
-    priceUsd: "18.00",
-    oldPriceUsd: null,
-    image: "images/p-pyjama.jpg",
-    badge: null,
-    description:
-      "بيجامة ناعمة بخطوط أفقية وحوافّ مخيطة بخيط مغاير. القطن المطفيّ يحافظ على حرارة الجسم في ليالي الشتاء دون أن يجعل الطفل يعرق.",
-    care: "غسيل آلي على 40°، يُغسل من الداخل، كي على حرارة منخفضة.",
-    stock: 40,
-    featured: true,
-    sort: 3,
-  },
-  {
-    slug: "cardigan-olive",
-    nameAr: "كارديغان «زيتون» المضفور",
-    subtitleAr: "تريكو قطني بأزرار خشبية",
-    category: "تريكو",
-    fabric: "قطن مضفور 100%",
-    ages: "1 – 8 سنوات",
-    sizes: ["1", "2", "4", "6", "8"],
-    colors: [
-      { name: "زيتوني", hex: "#5C6B4E" },
-      { name: "حليبي", hex: "#E7D9C3" },
-    ],
-    priceUsd: "27.00",
-    oldPriceUsd: "32.00",
-    image: "images/p-cardigan.jpg",
-    badge: "كمية محدودة",
-    description:
-      "كارديغان مضفور يدوياً بغرزة سميكة تحافظ على شكلها بعد الغسل. يُلبس فوق البيجامة في الصباح الباكر أو فوق الفستان في أمسيات الخريف.",
-    care: "غسيل يدوي بماء فاتر، يُصفَّف أفقياً للتجفيف، لا يُعلَّق.",
-    stock: 11,
-    featured: true,
-    sort: 4,
-  },
-  {
-    slug: "romper-waffle",
-    nameAr: "بادي «وَفَل» للمواليد",
-    subtitleAr: "قطن وافل بأزرار لؤلؤية",
-    category: "مواليد",
-    fabric: "قطن وافل 100%",
-    ages: "0 – 18 شهراً",
-    sizes: ["0-3 ش", "3-6 ش", "6-9 ش", "9-12 ش", "12-18 ش"],
-    colors: [
-      { name: "كريمي", hex: "#EFE3D0" },
-      { name: "وردي باهت", hex: "#D9A79B" },
-    ],
-    priceUsd: "16.00",
-    oldPriceUsd: null,
-    image: "images/p-romper.jpg",
-    badge: null,
-    description:
-      "بادي للمواليد من قطن الوافل الناعم مع أزرار لؤلؤية عند الكتف لتغيير الملابس بسهولة. الحوافّ مخيطة من الداخل لِئلّا تلامس بشرة المولود.",
-    care: "غسيل آلي لطيف على 30°، بدون منعّم أقمشة، تجفيف طبيعي.",
-    stock: 28,
-    featured: false,
-    sort: 5,
-  },
-  {
-    slug: "denim-ladder",
-    nameAr: "طقم «سُلّم» الجينز",
-    subtitleAr: "بنطلون جينز قطني وتيشيرت أبيض",
-    category: "أطقم",
-    fabric: "دنيم قطني 98% إيلاستين 2%",
-    ages: "3 – 12 سنة",
-    sizes: ["3", "4", "6", "8", "10", "12"],
-    colors: [
-      { name: "أزرق باهت", hex: "#6E86A0" },
-      { name: "أبيض", hex: "#F2EDE4" },
-    ],
-    priceUsd: "26.00",
-    oldPriceUsd: null,
-    image: "images/p-denim.jpg",
-    badge: null,
-    description:
-      "بنطلون جينز ليّن بخصر مطاطيّ داخلي يكبر مع الطفل، مع تيشيرت أبيض من القطن المُمشّط. الحياكة مزدوجة عند الركبة لتتحمّل اللعب على الأرض.",
-    care: "غسيل آلي على 30° من الداخل، بدون تبييض، كي على حرارة متوسطة.",
-    stock: 19,
-    featured: true,
-    sort: 6,
-  },
   // ── أزياء الشعوب والحضارات (الأسعار مبدئية)
   {
     "slug": "pharaoh-cleopatra-white",
@@ -1154,6 +1016,10 @@ export async function ensureSeed() {
   const productCount = Number(
     (await db.execute(sql`select count(*)::int as c from products`)).rows[0]?.c ?? 0,
   );
+  // The catalogue below is the source of truth: drop items that are no longer sold.
+  const slugs = PRODUCT_ROWS.map((row) => row.slug);
+  await db.delete(products).where(notInArray(products.slug, slugs));
+
   if (productCount < PRODUCT_ROWS.length) {
     // Adds any catalogue items that are new since the last seed; existing rows are left as they are.
     await db.insert(products).values(PRODUCT_ROWS).onConflictDoNothing({ target: products.slug });

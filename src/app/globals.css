@@ -12,6 +12,7 @@
   --color-pomegranate-wash: #f0d8ce;
   --color-marigold: #e8a33d;
   --color-sage: #5c6b4e;
+  --color-cedar: #1f6b3a;
 
   --font-display: "Reem Kufi", "Noto Kufi Arabic", "Tahoma", serif;
   --font-body: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", sans-serif;
@@ -177,3 +178,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Hero parade: the real costume photos drift slowly across the page ── */
+.parade { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.parade__track { display: flex; width: max-content; animation: parade 90s linear infinite; }
+.parade:hover .parade__track { animation-play-state: paused; }
+.parade__set { display: flex; gap: 14px; padding-inline-end: 14px; }
+.parade__item { position: relative; flex: none; width: clamp(150px, 19vw, 250px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-paper-deep); cursor: pointer; }
+.parade__item img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.parade__item:hover img { transform: scale(1.06); }
+.parade__item:nth-child(even) { margin-top: 28px; }
+.parade__label { position: absolute; inset-inline: 0; bottom: 0; padding: 22px 10px 10px; font-size: 13px; color: var(--color-paper); background: linear-gradient(to top, rgb(34 31 26 / .78), transparent); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; text-align: center; }
+.parade__item:hover .parade__label, .parade__item:focus-visible .parade__label { opacity: 1; transform: none; }
+@keyframes parade { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .parade__track { animation: none; } .parade { overflow-x: auto; } }

@@ -169,6 +169,16 @@ function CountryBand({
 
 /* ================================== app ================================== */
 
+const CULTURE_TILES = [
+  { category: "أزياء تاريخية", title: "الفراعنة والرومان", text: "مصر القديمة وروما", cover: "pharaoh-cleopatra-black" },
+  { category: "أمراء وأميرات", title: "أمراء وأميرات", text: "قصور وحكايات", cover: "princess-velvet-red" },
+  { category: "أزياء آسيوية", title: "آسيا", text: "الصين واليابان", cover: "kimono-japanese" },
+  { category: "أزياء أوروبية", title: "أوروبا", text: "إسبانيا وألمانيا واسكتلندا", cover: "flamenco-spain" },
+  { category: "أزياء الأمريكتين", title: "الأمريكتان", text: "المكسيك وكوبا والبرازيل", cover: "carnival-brazil" },
+] as const;
+
+const COSTUME_CATEGORIES: string[] = CULTURE_TILES.map((t) => t.category);
+
 export default function StoreFront({
   countries,
   products,
@@ -265,6 +275,11 @@ export default function StoreFront({
 
   const filtered = category === "الكل" ? products : products.filter((p) => p.category === category);
 
+  const costumes = useMemo(
+    () => products.filter((p) => COSTUME_CATEGORIES.includes(p.category)),
+    [products],
+  );
+
   const openProduct = useCallback((p: Product) => {
     setOpenSlug(p.slug);
     setSelSize(p.sizes[Math.floor(p.sizes.length / 2)]);
@@ -351,7 +366,7 @@ export default function StoreFront({
       <header className="sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-[6px]">
         <div className="mx-auto flex max-w-[1240px] items-center gap-5 px-5 py-3">
           <a href="#top" className="flex items-center gap-3">
-            <Wordmark className="h-9 w-9 text-pomegranate" />
+            <img src="images/logo-mark.jpg" alt="" className="h-12 w-12 rounded-full object-cover ring-2 ring-cedar/25 ring-offset-2 ring-offset-paper" />
             <span className="leading-tight">
               <span className="block font-display text-[19px]">من أرض الأرز</span>
               <span className="caps block text-[9px] text-stone">Min Ard Al Arz</span>
@@ -385,61 +400,66 @@ export default function StoreFront({
       </header>
 
       {/* -------------------------------- hero ------------------------------ */}
-      <section id="top" className="relative">
-        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 px-5 pt-14 pb-16 lg:grid-cols-12 lg:gap-8 lg:pt-20">
-          <div className="flex flex-col justify-center lg:col-span-7">
-            <div className="max-w-[26ch]">
-              <Rule label="مصنوع من القطن الطبيعي · منذ 2016" />
-            </div>
-            <h1 className="mt-6 text-[clamp(2.7rem,8vw,6.1rem)] leading-[0.98]">
-              ملابس أطفال
-              <br />
-              <span className="text-pomegranate">لكل بيت</span> في كل بلد
-            </h1>
-            <p className="mt-7 max-w-[48ch] text-[17px] leading-[1.95] text-ink-soft">
-              قطع قطنية تُخاط في ورشتنا بكميات صغيرة: فساتين، أطقم يومية، بيجامات، تريكو وملابس
-              مواليد. نشحنها إلى لبنان والسودان وسوريا والعراق ومصر والأردن والمغرب وتونس والخليج —
-              والدفع عند الاستلام في كل الدول.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#catalog" className="btn-primary px-8 py-3.5 text-[15px]">تصفّح الكتالوج</a>
-              <a href="#sizes" className="btn-ghost px-8 py-3.5 text-[15px]">دليل المقاسات</a>
-            </div>
-
-            <dl className="mt-12 grid max-w-[560px] grid-cols-3 border-t border-rule">
-              {[
-                { t: "10 دول", d: "شحن موثّق إلى باب المنزل" },
-                { t: "14 يوماً", d: "حق الاستبدال أو الإرجاع" },
-                { t: "100%", d: "قطن طبيعي بلا مخلّفات" },
-              ].map((s, i) => (
-                <div
-                  key={s.t}
-                  className={`py-5 ${i < 2 ? "border-l border-rule" : ""} ${i > 0 ? "pe-5 ps-5" : "pe-5"}`}
-                >
-                  <dt className="font-display text-[19px] leading-none sm:text-[26px]">{s.t}</dt>
-                  <dd className="mt-2 text-[11px] leading-relaxed text-stone sm:text-[12.5px]">{s.d}</dd>
-                </div>
-              ))}
-            </dl>
+      <section id="top" className="relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(60% 55% at 50% 0%, rgb(31 107 58 / 0.10), transparent 70%)" }}
+        />
+        <div className="relative mx-auto max-w-[1240px] px-5 pt-10 text-center sm:pt-12 lg:pt-12">
+          <div className="mx-auto flex max-w-max items-center gap-3 text-[12px] text-cedar">
+            <span className="h-px w-10 bg-cedar/50" />
+            <span className="eyebrow">أزياء الشعوب والحضارات للأطفال</span>
+            <span className="h-px w-10 bg-cedar/50" />
           </div>
-
-          <div className="relative lg:col-span-5">
-            <div className="relative h-[380px] overflow-hidden border border-rule sm:h-[480px] lg:h-[600px]">
-              <img
-                src="images/hero.jpg"
-                alt="ملابس أطفال قطنية مطوية على ورق كريمي في الورشة"
-                className="h-full w-full object-cover"
-                loading="eager"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper/70 via-transparent to-transparent" />
-              <div className="pointer-events-none absolute inset-0 bg-pomegranate/5 mix-blend-multiply" />
-            </div>
-            <div className="absolute -bottom-6 left-4 sm:left-8">
-              <Ticket country={country} tone="dark" />
-            </div>
+          <h1 className="mx-auto mt-6 max-w-[14ch] text-[clamp(2.6rem,7.4vw,5.8rem)] leading-[1.02]">
+            لكل طفل <span className="text-pomegranate">حكاية</span> يلبسها
+          </h1>
+          <p className="mx-auto mt-6 max-w-[52ch] text-[16px] leading-[1.95] text-ink-soft sm:text-[17px]">
+            من الفراعنة والرومان إلى الكيمونو والفلامنكو والمكسيك — أزياء كاملة لحفلات المدرسة
+            والمناسبات واليوم العالمي. نشحنها إلى عشر دول، والدفع عند الاستلام.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="#cultures" className="btn-primary px-8 py-3.5 text-[15px]">تسوّق الأزياء</a>
+            <a href="#sizes" className="btn-ghost px-8 py-3.5 text-[15px]">دليل المقاسات</a>
           </div>
         </div>
+
+        {/* the costumes themselves are the hero: a slow parade of real photos */}
+        <div className="parade relative mt-10" dir="ltr">
+          <div className="parade__track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="parade__set" aria-hidden={copy === 1 ? true : undefined}>
+                {costumes.map((p) => (
+                  <button
+                    key={`${copy}-${p.slug}`}
+                    type="button"
+                    tabIndex={copy === 1 ? -1 : 0}
+                    onClick={() => openProduct(p)}
+                    className="parade__item group"
+                    aria-label={p.nameAr}
+                  >
+                    <img src={p.image} alt={copy === 1 ? "" : p.nameAr} loading={copy === 0 ? "eager" : "lazy"} />
+                    <span className="parade__label" dir="rtl">{p.nameAr}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <dl className="mx-auto grid max-w-[880px] grid-cols-3 border-b border-rule px-5 text-center">
+          {[
+            { t: `${costumes.length} زيّاً`, d: "من حضارات ودول العالم" },
+            { t: "10 دول", d: "شحن إلى باب المنزل" },
+            { t: "14 يوماً", d: "حق الاستبدال" },
+          ].map((s, i) => (
+            <div key={s.t} className={`py-6 ${i < 2 ? "border-l border-rule" : ""}`}>
+              <dt className="font-display text-[21px] leading-none sm:text-[28px]">{s.t}</dt>
+              <dd className="mt-2 text-[11px] leading-relaxed text-stone sm:text-[12.5px]">{s.d}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* ------------------------------- trust ------------------------------ */}
@@ -477,6 +497,48 @@ export default function StoreFront({
         </div>
       </section>
 
+      {/* --------------------------- shop by culture ------------------------- */}
+      <section id="cultures" className="mx-auto max-w-[1240px] scroll-mt-20 px-5 pt-16 sm:pt-20">
+        <div className="text-center">
+          <span className="eyebrow text-[12px] text-cedar">تسوّق حسب الحضارة</span>
+          <h2 className="mt-4 text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.12]">اختر الرحلة، ونحن نجهّز الزي</h2>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          {CULTURE_TILES.map((tile, i) => {
+            const cover = products.find((p) => p.slug === tile.cover);
+            const n = products.filter((p) => p.category === tile.category).length;
+            return (
+              <motion.a
+                key={tile.category}
+                {...anim(i * 0.06)}
+                href="#catalog"
+                onClick={() => setCategory(tile.category)}
+                className={`group relative block overflow-hidden bg-paper-deep ${
+                  i === 0 ? "col-span-2 aspect-[16/11] lg:col-span-1 lg:aspect-[3/4.4]" : "aspect-[3/4.4]"
+                }`}
+              >
+                {cover && (
+                  <img
+                    src={cover.image}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                  />
+                )}
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-4 text-paper sm:p-5">
+                  <span className="block font-display text-[20px] leading-tight sm:text-[24px]">{tile.title}</span>
+                  <span className="mt-1 flex items-center justify-between text-[12px] text-paper/75">
+                    <span>{tile.text}</span>
+                    <span className="num">{n}</span>
+                  </span>
+                </span>
+              </motion.a>
+            );
+          })}
+        </div>
+      </section>
+
       {/* ---------------------------- country band -------------------------- */}
       <CountryBand countries={countries} activeCode={country.code} onPick={setCountryCode} />
 
@@ -490,7 +552,7 @@ export default function StoreFront({
             </h2>
           </div>
           <p className="max-w-[38ch] text-[14px] leading-[1.95] text-ink-soft">
-            ملابس يومية وأزياء الشعوب والحضارات، مصوّرة كما هي. الأسعار أدناه محسوبة تلقائياً بعملة{" "}
+            أزياء الشعوب والحضارات، مصوّرة كما هي. الأسعار أدناه محسوبة تلقائياً بعملة{" "}
             <span className="text-ink">{country.nameAr}</span> ({country.currencyAr}) حسب سعر الصرف
             اليوم.
           </p>
@@ -751,7 +813,7 @@ export default function StoreFront({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="flex items-center gap-3">
-                <Wordmark className="h-11 w-11 text-marigold" />
+                <img src="images/logo-mark.jpg" alt="" className="h-14 w-14 rounded-full object-cover ring-2 ring-marigold/50" />
                 <span>
                   <span className="block font-display text-[24px]">من أرض الأرز</span>
                   <span className="caps block text-[9px] text-paper/70">Min Ard Al Arz</span>
