@@ -117,8 +117,8 @@ export const SOCIALS: Social[] = [
   },
   {
     name: "واتساب",
-    handle: "+961 71 555 320",
-    href: "https://wa.me/96171555320",
+    handle: "+974 0000 0000",
+    href: "https://wa.me/97400000000",
     Icon: WhatsAppIcon,
   },
   {
@@ -132,12 +132,6 @@ export const SOCIALS: Social[] = [
     handle: "@alwaytarasi",
     href: "https://x.com/alwaytarasi",
     Icon: XIcon,
-  },
-  {
-    name: "يوتيوب",
-    handle: "من أرض الأرز",
-    href: "https://youtube.com/@alwaytarasi",
-    Icon: YouTubeIcon,
   },
 ];
 

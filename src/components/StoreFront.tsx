@@ -27,13 +27,16 @@ type OrderResult = {
 };
 
 const SIZE_ROWS = [
-  { size: "2", age: "سنتان", height: "86 – 92", chest: "52", shirt: "36" },
-  { size: "4", age: "4 سنوات", height: "98 – 104", chest: "56", shirt: "40" },
-  { size: "6", age: "6 سنوات", height: "110 – 116", chest: "60", shirt: "44" },
-  { size: "8", age: "8 سنوات", height: "122 – 128", chest: "64", shirt: "48" },
-  { size: "10", age: "10 سنوات", height: "134 – 140", chest: "68", shirt: "52" },
-  { size: "12", age: "12 سنة", height: "146 – 152", chest: "72", shirt: "56" },
+  { size: "3", age: "3 سنوات", height: "92 – 98", chest: "54", waist: "51" },
+  { size: "4", age: "4 سنوات", height: "98 – 104", chest: "56", waist: "52" },
+  { size: "5", age: "5 سنوات", height: "104 – 110", chest: "58", waist: "53" },
+  { size: "6", age: "6 سنوات", height: "110 – 116", chest: "60", waist: "54" },
+  { size: "7", age: "7 سنوات", height: "116 – 122", chest: "62", waist: "55" },
+  { size: "8", age: "8 سنوات", height: "122 – 128", chest: "64", waist: "57" },
+  { size: "10", age: "10 سنوات", height: "134 – 140", chest: "70", waist: "60" },
+  { size: "12", age: "12 سنة", height: "146 – 152", chest: "76", waist: "63" },
 ];
+
 
 /* ---------------------------------- mark --------------------------------- */
 
@@ -117,55 +120,6 @@ function Ticket({ country, tone = "light" }: { country: Country; tone?: "light" 
 }
 
 /* --------------------------------- section -------------------------------- */
-
-function CountryBand({
-  countries,
-  activeCode,
-  onPick,
-}: {
-  countries: Country[];
-  activeCode: string;
-  onPick: (code: string) => void;
-}) {
-  return (
-    <section id="countries" className="relative z-10 border-y border-ink bg-pomegranate text-paper">
-      <div className="mx-auto max-w-[1240px] px-5 py-12">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <h2 className="max-w-[16ch] text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[1.1] text-paper">
-            اختر بلدك، وشاهد السعر بعملتك
-          </h2>
-          <p className="max-w-[42ch] text-[14px] leading-relaxed text-paper/85">
-            نشحن من مستودعَيْنا في بيروت والخرطوم إلى عشر دول. اختر دولتك مرة واحدة، فتُحسب كل
-            الأسعار ورسوم الشحن وتاريخ الوصول بعملتها المحلية.
-          </p>
-        </div>
-
-        <div className="mt-9 flex flex-wrap gap-2.5">
-          {countries.map((c) => {
-            const on = c.code === activeCode;
-            return (
-              <button
-                key={c.code}
-                type="button"
-                onClick={() => onPick(c.code)}
-                aria-pressed={on}
-                className={`group flex items-center gap-2.5 border px-4 py-2.5 transition-colors duration-200 ${
-                  on
-                    ? "border-ink bg-marigold text-ink"
-                    : "border-paper/35 text-paper hover:border-paper hover:bg-paper/10"
-                }`}
-              >
-                <span className="caps text-[10px] opacity-90">{c.code}</span>
-                <span className="text-[15px] leading-none">{c.nameAr}</span>
-                <span className="num text-[11px] opacity-70">{c.currencyCode}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ================================== app ================================== */
 
@@ -379,14 +333,14 @@ export default function StoreFront({
           <nav className="hidden items-center gap-7 text-[13.5px] text-ink-soft md:flex">
             <a className="transition-colors hover:text-pomegranate" href="#catalog">الكتالوج</a>
             <a className="transition-colors hover:text-pomegranate" href="#sizes">دليل المقاسات</a>
-            <a className="transition-colors hover:text-pomegranate" href="#shipping">الشحن</a>
+            <a className="transition-colors hover:text-pomegranate" href="#delivery">التوصيل</a>
             <a className="transition-colors hover:text-pomegranate" href="#contact">اتصل بنا</a>
           </nav>
 
           <div className="ms-auto flex items-center gap-4">
             <SocialRow className="hidden xl:flex" size={30} />
             <span className="hidden text-[12px] text-stone lg:block">
-              الشحن إلى <span className="text-ink">{country.nameAr}</span>
+              توصيل داخل <span className="text-ink">{country.nameAr}</span>
             </span>
             <button
               type="button"
@@ -420,7 +374,7 @@ export default function StoreFront({
           </h1>
           <p className="mx-auto mt-6 max-w-[52ch] text-[16px] leading-[1.95] text-ink-soft sm:text-[17px]">
             من الفراعنة والرومان إلى الكيمونو والفلامنكو والمكسيك — أزياء كاملة لحفلات المدرسة
-            والمناسبات واليوم العالمي. نشحنها إلى عشر دول، والدفع عند الاستلام.
+            والمناسبات واليوم الوطني. نوصّلها لباب بيتك في قطر، والدفع عند الاستلام.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#cultures" className="btn-primary px-8 py-3.5 text-[15px]">تسوّق الأزياء</a>
@@ -454,7 +408,7 @@ export default function StoreFront({
         <dl className="mx-auto grid max-w-[880px] grid-cols-3 border-b border-rule px-5 text-center">
           {[
             { t: `${costumes.length} زيّاً`, d: "من حضارات ودول العالم" },
-            { t: "10 دول", d: "شحن إلى باب المنزل" },
+            { t: "1 – 2 يوم", d: "توصيل داخل قطر" },
             { t: "14 يوماً", d: "حق الاستبدال" },
           ].map((s, i) => (
             <div key={s.t} className={`py-6 ${i < 2 ? "border-l border-rule" : ""}`}>
@@ -471,8 +425,8 @@ export default function StoreFront({
           {[
             {
               n: "01",
-              t: "شحن إلى باب البيت",
-              d: "شحنة موثّقة من بيروت أو الخرطوم، مع رقم تتبّع يُرسل على الواتساب.",
+              t: "توصيل لباب البيت",
+              d: "نؤكّد طلبك على الواتساب، ويوصله مندوبنا لبيتك في أي منطقة في قطر.",
             },
             {
               n: "02",
@@ -542,8 +496,6 @@ export default function StoreFront({
         </div>
       </section>
 
-      {/* ---------------------------- country band -------------------------- */}
-      <CountryBand countries={countries} activeCode={country.code} onPick={setCountryCode} />
 
       {/* ------------------------------ catalogue --------------------------- */}
       <section id="catalog" className="mx-auto max-w-[1240px] px-5 pt-16 pb-6">
@@ -555,9 +507,7 @@ export default function StoreFront({
             </h2>
           </div>
           <p className="max-w-[38ch] text-[14px] leading-[1.95] text-ink-soft">
-            أزياء الشعوب والحضارات، مصوّرة كما هي. الأسعار أدناه محسوبة تلقائياً بعملة{" "}
-            <span className="text-ink">{country.nameAr}</span> ({country.currencyAr}) حسب سعر الصرف
-            اليوم.
+            أزياء الشعوب والحضارات وفساتين المناسبات، مصوّرة كما هي. كل الأسعار بالريال القطري.
           </p>
         </div>
 
@@ -672,7 +622,7 @@ export default function StoreFront({
             <div className="lg:col-span-4">
               <Rule label="دليل المقاسات" />
               <h2 className="mt-5 text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.15]">
-                جدول واحد يوفّر عليك الاستبدال
+                اختر المقاس الصحيح من أول مرة
               </h2>
               <p className="mt-5 text-[14px] leading-[1.95] text-ink-soft">
                 قِس الطفل وهو واقف، والقماش مسترخٍ لا مشدود. إن كان المقياس بين مقاسين، اختر
@@ -697,7 +647,7 @@ export default function StoreFront({
                 <table className="w-full min-w-[520px] border-collapse text-right">
                   <thead>
                     <tr className="bg-ink text-paper">
-                      {["المقاس", "العمر", "الطول (سم)", "محيط الصدر (سم)", "طول القميص (سم)"].map(
+                      {["المقاس", "العمر", "الطول (سم)", "محيط الصدر (سم)", "محيط الخصر (سم)"].map(
                         (h) => (
                           <th key={h} className="px-4 py-3.5 text-[12px] font-medium tracking-wide">
                             {h}
@@ -722,91 +672,63 @@ export default function StoreFront({
                         <td className="px-4 py-3.5 text-[13.5px]">{row.age}</td>
                         <td className="num px-4 py-3.5 text-[13.5px]">{row.height}</td>
                         <td className="num px-4 py-3.5 text-[13.5px]">{row.chest}</td>
-                        <td className="num px-4 py-3.5 text-[13.5px]">{row.shirt}</td>
+                        <td className="num px-4 py-3.5 text-[13.5px]">{row.waist}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <p className="mt-4 text-[12px] leading-relaxed text-stone">
-                * القياسات تقريبية وقد تختلف بنسبة ±1.5 سم بين دفعات التصنيع. مواليد «وَفَل» تُقاس
-                بالأشهر: 0–3، 3–6، 6–9، 9–12، 12–18 شهراً.
+                * القياسات تقريبية وقد تختلف قليلاً من زي لآخر. الأزياء مقاسها واسع قليلاً لتُلبس فوق
+                الملابس العادية؛ إن كان طفلك بين مقاسين فاختر الأكبر.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------ shipping ---------------------------- */}
-      <section id="shipping" className="mx-auto max-w-[1240px] px-5 py-16">
+      {/* ------------------------------ delivery ---------------------------- */}
+      <section id="delivery" className="mx-auto max-w-[1240px] scroll-mt-20 px-5 py-16">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div className="max-w-[32ch]">
-            <Rule label="الشحن والدفع" />
+            <Rule label="التوصيل والدفع" />
             <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.12]">
-              جدول الشحن لكل بلد، بلا مفاجآت
+              نوصّل لباب بيتك في كل قطر
             </h2>
           </div>
           <p className="max-w-[36ch] text-[14px] leading-[1.95] text-ink-soft">
-            الرسوم ثابتة لكل شحنة بغضّ النظر عن عدد القطع، وتُصبح مجانية عند تجاوز المبلغ المذكور.
-            مدة التوصيل أيام عمل تبدأ من تأكيد الطلب عبر الهاتف.
+            نؤكّد طلبك على الواتساب، ثم يوصله مندوبنا إلى بيتك. تدفع عند الاستلام نقداً، أو بالتحويل
+            البنكي إن فضّلت.
           </p>
         </div>
 
-        <div className="mt-10 overflow-x-auto border border-rule">
-          <table className="w-full min-w-[680px] border-collapse text-right">
-            <thead>
-              <tr className="border-b border-rule bg-paper-deep">
-                {["الدولة", "الرمز", "العملة", "رسوم الشحن", "شحن مجاني ابتداءً من", "مدة التوصيل", "الدفع عند الاستلام"].map(
-                  (h) => (
-                    <th key={h} className="px-4 py-3.5 text-[11.5px] font-medium tracking-wide text-stone">
-                      {h}
-                    </th>
-                  ),
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {countries.map((c) => {
-                const on = c.code === country.code;
-                return (
-                  <tr
-                    key={c.code}
-                    onClick={() => setCountryCode(c.code)}
-                    className={`cursor-pointer border-b border-rule last:border-b-0 transition-colors ${
-                      on ? "bg-marigold/25" : "hover:bg-paper-deep/50"
-                    }`}
-                  >
-                    <td className="px-4 py-3.5">
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className={`inline-block h-2.5 w-2.5 ${on ? "bg-pomegranate" : "bg-rule"}`}
-                        />
-                        <span className="text-[14px]">{c.nameAr}</span>
-                      </span>
-                    </td>
-                    <td className="caps px-4 py-3.5 text-[11px] text-stone">{c.code}</td>
-                    <td className="px-4 py-3.5 text-[13px]">
-                      {c.currencyAr} <span className="num text-[11px] text-stone">{c.currencyCode}</span>
-                    </td>
-                    <td className="num px-4 py-3.5 text-[13px]">
-                      {formatLocal(c.deliveryUsd, c)}
-                    </td>
-                    <td className="num px-4 py-3.5 text-[13px]">
-                      {formatLocal(c.freeOverUsd, c)}
-                    </td>
-                    <td className="px-4 py-3.5 text-[13px]">{c.deliveryDays}</td>
-                    <td className="px-4 py-3.5 text-[13px]">
-                      {c.cod ? (
-                        <span className="text-sage">متاح</span>
-                      ) : (
-                        <span className="text-stone">تحويل فقط</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <dl className="mt-10 grid grid-cols-2 border border-rule lg:grid-cols-4">
+          {[
+            { t: "مدة التوصيل", d: country.deliveryDays },
+            { t: "رسوم التوصيل", d: formatLocal(country.deliveryUsd, country) },
+            { t: "توصيل مجاني", d: `للطلبات فوق ${formatLocal(country.freeOverUsd, country)}` },
+            { t: "الدفع", d: "عند الاستلام" },
+          ].map((item, i) => (
+            <div
+              key={item.t}
+              className={`border-rule p-5 sm:p-6 ${i % 2 === 0 ? "border-l" : ""} ${
+                i < 2 ? "border-b lg:border-b-0" : ""
+              } ${i === 1 ? "lg:border-l" : ""}`}
+            >
+              <dt className="text-[12px] text-stone">{item.t}</dt>
+              <dd className="num mt-2 font-display text-[20px] leading-tight sm:text-[24px]">{item.d}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-6 flex flex-wrap items-center gap-2 text-[13px] text-ink-soft">
+          <span className="text-stone">نوصّل إلى:</span>
+          {country.cities.map((c) => (
+            <span key={c} className="border border-rule bg-paper-deep/50 px-3 py-1">
+              {c}
+            </span>
+          ))}
+          <span className="text-stone">وكل مناطق قطر</span>
         </div>
       </section>
 
@@ -823,8 +745,8 @@ export default function StoreFront({
                 </span>
               </div>
               <p className="mt-6 max-w-[42ch] text-[14px] leading-[2] text-paper/75">
-                ورشة صغيرة لملابس الأطفال، تعمل بين بيروت والخرطوم. نخيط بكميات محدودة، ونرسل إلى
-                كل بيت في كل بلد.
+                أزياء تراثية وأزياء الشعوب وفساتين المناسبات للأطفال، نوصّلها لكل بيت في قطر
+                والدفع عند الاستلام.
               </p>
               <div className="mt-8">
                 <div className="rotate-[-2deg]">
@@ -837,14 +759,10 @@ export default function StoreFront({
               <h3 className="text-[15px] text-marigold">تواصل معنا</h3>
               <ul className="mt-5 space-y-3 text-[13.5px] text-paper/80">
                 <li>
-                  واتساب: <span className="num">+961 71 555 320</span>
-                </li>
-                <li>
-                  السودان: <span className="num">+249 91 234 5678</span>
+                  واتساب: <span className="num">+974 0000 0000</span>
                 </li>
                 <li>البريد: hello@alwaytarasi.com</li>
-                <li>بيروت — شارع الحمرا، بناء النور، الطابق 2</li>
-                <li>الخرطوم — شارع 41، بحري، مقابل السوق</li>
+                <li>الدوحة، قطر — متجر أونلاين</li>
               </ul>
 
               <h3 className="mt-9 text-[15px] text-marigold">تابعونا</h3>
@@ -870,19 +788,16 @@ export default function StoreFront({
               <ul className="mt-5 space-y-3 text-[13.5px] text-paper/80">
                 <li><a className="transition-colors hover:text-marigold" href="#catalog">الكتالوج</a></li>
                 <li><a className="transition-colors hover:text-marigold" href="#sizes">دليل المقاسات</a></li>
-                <li><a className="transition-colors hover:text-marigold" href="#shipping">الشحن والدفع</a></li>
-                <li><a className="transition-colors hover:text-marigold" href="#countries">الدول المتاحة</a></li>
+                <li><a className="transition-colors hover:text-marigold" href="#delivery">التوصيل والدفع</a></li>
               </ul>
             </div>
 
             <div className="lg:col-span-2">
-              <h3 className="text-[15px] text-marigold">أوقات العمل</h3>
+              <h3 className="text-[15px] text-marigold">اطلب أونلاين</h3>
               <ul className="mt-5 space-y-3 text-[13.5px] text-paper/80">
-                <li>الاثنين — الجمعة</li>
-                <li className="num">9:00 — 18:00</li>
-                <li>السبت</li>
-                <li className="num">10:00 — 14:00</li>
-                <li>الأحد: مغلق</li>
+                <li>متجر أونلاين بالكامل</li>
+                <li>اطلب في أي وقت، على مدار الساعة</li>
+                <li>نؤكّد طلبك على الواتساب</li>
               </ul>
             </div>
           </div>
@@ -890,7 +805,7 @@ export default function StoreFront({
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-paper/15 pt-6 text-[11.5px] text-paper/55">
             <p>© 2026 من أرض الأرز — جميع الحقوق محفوظة.</p>
             <p>
-              الأسعار بالعملة المحلية وقد تتغيّر بحسب سعر الصرف · الاستبدال خلال 14 يوماً · الشروط
+              الأسعار بالريال القطري · التوصيل داخل قطر · الاستبدال خلال 14 يوماً · الشروط
               والأحكام
             </p>
           </div>
@@ -1209,7 +1124,7 @@ export default function StoreFront({
                         <span className="num">{formatLocal(subtotal, country)}</span>
                       </div>
                       <div className="mt-2.5 flex items-center justify-between text-[13px]">
-                        <span className="text-stone">الشحن إلى {country.nameAr}</span>
+                        <span className="text-stone">التوصيل</span>
                         <span className="num">
                           {shipping === 0 ? "مجاني" : formatLocal(shipping, country)}
                         </span>
@@ -1220,8 +1135,8 @@ export default function StoreFront({
                       </div>
                       <p className="mt-3 text-[11.5px] leading-relaxed text-stone">
                         {shipping === 0
-                          ? `الشحن مجاني إلى ${country.nameAr} لهذا الطلب.`
-                          : `تبقّى ${formatUsd(country.freeOverUsd - subtotal)} للحصول على شحن مجاني إلى ${country.nameAr}.`}
+                          ? "التوصيل مجاني لهذا الطلب."
+                          : `تبقّى ${formatLocal(country.freeOverUsd - subtotal, country)} للحصول على توصيل مجاني.`}
                         {" "}الإجمالي بالدولار: <span className="num">{formatUsd(total)}</span>.
                       </p>
                     </div>
@@ -1244,7 +1159,7 @@ export default function StoreFront({
                       <input
                         id="f-phone"
                         className="field num mt-2"
-                        placeholder="+249 9x xxx xxxx"
+                        placeholder="+974 5xxx xxxx"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         required
@@ -1314,7 +1229,7 @@ export default function StoreFront({
 
                     <div className="border-t border-rule pt-5">
                       <div className="flex items-center justify-between text-[13px]">
-                        <span className="text-stone">الشحن</span>
+                        <span className="text-stone">التوصيل</span>
                         <span className="num">
                           {shipping === 0 ? "مجاني" : formatLocal(shipping, country)}
                         </span>
