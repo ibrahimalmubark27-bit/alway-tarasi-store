@@ -175,6 +175,7 @@ const CULTURE_TILES = [
   { category: "أزياء آسيوية", title: "آسيا", text: "الصين واليابان", cover: "kimono-japanese" },
   { category: "أزياء أوروبية", title: "أوروبا", text: "إسبانيا وألمانيا واسكتلندا", cover: "flamenco-spain" },
   { category: "أزياء الأمريكتين", title: "الأمريكتان", text: "المكسيك وكوبا والبرازيل", cover: "carnival-brazil" },
+  { category: "تشكيلة العنابي", title: "تشكيلة العنابي", text: "لليوم الوطني والمناسبات", cover: "velvet-princess-gold" },
 ] as const;
 
 const COSTUME_CATEGORIES: string[] = CULTURE_TILES.map((t) => t.category);
@@ -187,7 +188,9 @@ export default function StoreFront({
   products: Product[];
 }) {
   const reduce = useReducedMotion();
-  const [countryCode, setCountryCode] = useState<string>(countries[0]?.code ?? "LB");
+  const [countryCode, setCountryCode] = useState<string>(
+    countries.find((c) => c.code === "QA")?.code ?? countries[0]?.code ?? "QA",
+  );
   const [category, setCategory] = useState<string>("الكل");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [openSlug, setOpenSlug] = useState<string | null>(null);
@@ -503,7 +506,7 @@ export default function StoreFront({
           <span className="eyebrow text-[12px] text-cedar">تسوّق حسب الحضارة</span>
           <h2 className="mt-4 text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.12]">اختر الرحلة، ونحن نجهّز الزي</h2>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {CULTURE_TILES.map((tile, i) => {
             const cover = products.find((p) => p.slug === tile.cover);
             const n = products.filter((p) => p.category === tile.category).length;
@@ -514,7 +517,7 @@ export default function StoreFront({
                 href="#catalog"
                 onClick={() => setCategory(tile.category)}
                 className={`group relative block overflow-hidden bg-paper-deep ${
-                  i === 0 ? "col-span-2 aspect-[16/11] lg:col-span-1 lg:aspect-[3/4.4]" : "aspect-[3/4.4]"
+                  "aspect-[3/4.4]"
                 }`}
               >
                 {cover && (

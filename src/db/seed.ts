@@ -4,6 +4,20 @@ import { countries, products, type OrderItem } from "@/db/schema";
 
 const COUNTRY_ROWS: (typeof countries.$inferInsert)[] = [
   {
+    code: "QA",
+    nameAr: "قطر",
+    currencyAr: "ر.ق",
+    currencyCode: "QAR",
+    rate: "3.64",
+    roundTo: "5",
+    deliveryUsd: "4.12",
+    freeOverUsd: "82.42",
+    deliveryDays: "1 – 2 يوم عمل",
+    deliveryMaxDays: 2,
+    cities: ["الدوحة", "الريان", "الوكرة", "لوسيل", "الخور", "أم صلال"],
+    cod: true,
+  },
+  {
     code: "LB",
     nameAr: "لبنان",
     currencyAr: "ل.ل",
@@ -589,7 +603,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#F0A7B8"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "24.73",
     "oldPriceUsd": null,
     "image": "images/c-qipao-chinese.jpg",
     "badge": null,
@@ -628,7 +642,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#1F1B1D"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "30.22",
     "oldPriceUsd": null,
     "image": "images/c-kimono-japanese.jpg",
     "badge": null,
@@ -659,7 +673,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#C4161C"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "27.47",
     "oldPriceUsd": null,
     "image": "images/c-kungfu-red.jpg",
     "badge": null,
@@ -690,7 +704,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#1F8FA0"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "27.47",
     "oldPriceUsd": null,
     "image": "images/c-kungfu-blue.jpg",
     "badge": null,
@@ -725,7 +739,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#7A1F1F"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "45.33",
     "oldPriceUsd": null,
     "image": "images/c-scotland.jpg",
     "badge": null,
@@ -760,7 +774,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#3B2A20"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "42.58",
     "oldPriceUsd": null,
     "image": "images/c-germany.jpg",
     "badge": null,
@@ -791,7 +805,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#C0141C"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "42.58",
     "oldPriceUsd": null,
     "image": "images/c-matador-spain.jpg",
     "badge": null,
@@ -822,7 +836,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#D21F2A"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "39.84",
     "oldPriceUsd": null,
     "image": "images/c-flamenco-spain.jpg",
     "badge": "الأكثر طلباً",
@@ -857,7 +871,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#5C3A24"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "37.09",
     "oldPriceUsd": null,
     "image": "images/c-cowboy.jpg",
     "badge": null,
@@ -896,7 +910,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#C62828"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "39.84",
     "oldPriceUsd": null,
     "image": "images/c-mexico-dresses.jpg",
     "badge": null,
@@ -931,7 +945,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#E2582C"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "45.33",
     "oldPriceUsd": null,
     "image": "images/c-poncho-mexico.jpg",
     "badge": null,
@@ -962,7 +976,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#1B1B1B"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "50.82",
     "oldPriceUsd": null,
     "image": "images/c-rumba-cuba.jpg",
     "badge": null,
@@ -993,7 +1007,7 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
         "hex": "#F2C230"
       }
     ],
-    "priceUsd": "25.00",
+    "priceUsd": "53.57",
     "oldPriceUsd": null,
     "image": "images/c-carnival-brazil.jpg",
     "badge": "جديد",
@@ -1003,14 +1017,322 @@ const PRODUCT_ROWS: (typeof products.$inferInsert)[] = [
     "featured": false,
     "sort": 125
   },
+  // ── تشكيلة العنابي (قائمة أسعار Party Time Qatar)
+  {
+    "slug": "burgundy-bow-dress",
+    "nameAr": "فستان عنابي بفيونكة",
+    "subtitleAr": "فستان بأكمام منفوخة وفيونكة على الخصر",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "27.47",
+    "oldPriceUsd": null,
+    "image": "images/c-burgundy-bow-dress.jpg",
+    "badge": "جديد",
+    "description": "فستان عنابي أنيق بأكمام طويلة منفوخة وفيونكة كبيرة عند الخصر، مع طوق شعر بفيونكة.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 200
+  },
+  {
+    "slug": "velvet-white-fur",
+    "nameAr": "فستان قطيفة عنابي بفرو أبيض",
+    "subtitleAr": "قطيفة ناعمة بحواف فرو وحزام أسود",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 7 سنوات",
+    "sizes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "20.60",
+    "oldPriceUsd": null,
+    "image": "images/c-velvet-white-fur.jpg",
+    "badge": null,
+    "description": "فستان من القطيفة العنابية بياقة وحاشية من الفرو الأبيض وحزام أسود عند الخصر.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 201
+  },
+  {
+    "slug": "baby-tulle-bows",
+    "nameAr": "فستان بيبي تول بفيونكات",
+    "subtitleAr": "فستان بلا أكمام بفيونكات صغيرة",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 7 سنوات",
+    "sizes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "20.60",
+    "oldPriceUsd": null,
+    "image": "images/c-baby-tulle-bows.jpg",
+    "badge": null,
+    "description": "فستان بيبي عنابي بفيونكات بيضاء صغيرة وحاشية تول منفوشة.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 202
+  },
+  {
+    "slug": "tiered-tulle-dress",
+    "nameAr": "فستان تول طبقات",
+    "subtitleAr": "طبقات تول منفوشة وفيونكة كبيرة",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 7 سنوات",
+    "sizes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "27.47",
+    "oldPriceUsd": null,
+    "image": "images/c-tiered-tulle-dress.jpg",
+    "badge": "جديد",
+    "description": "فستان عنابي بطبقات تول منفوشة وصدر مطرّز وفيونكة كبيرة على الظهر.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 203
+  },
+  {
+    "slug": "velvet-lace-collar",
+    "nameAr": "فستان قطيفة بياقة دانتيل",
+    "subtitleAr": "قطيفة عنابية بياقة دانتيل بيضاء",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "32.97",
+    "oldPriceUsd": null,
+    "image": "images/c-velvet-lace-collar.jpg",
+    "badge": null,
+    "description": "فستان قطيفة عنابي بأكمام طويلة وياقة دانتيل بيضاء عريضة.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 204
+  },
+  {
+    "slug": "shirt-burgundy-skirt",
+    "nameAr": "طقم قميص أبيض وتنورة عنابي",
+    "subtitleAr": "قميص بفيونكة وتنورة بأزرار لؤلؤ",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "26.10",
+    "oldPriceUsd": null,
+    "image": "images/c-shirt-burgundy-skirt.jpg",
+    "badge": null,
+    "description": "طقم من قطعتين: قميص أبيض بأكمام منفوخة وفيونكة عنابية، وتنورة عنابية بكسرات وأزرار لؤلؤية.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 205
+  },
+  {
+    "slug": "burgundy-tulle-skirt",
+    "nameAr": "تنورة تول عنابي",
+    "subtitleAr": "تنورة تول منفوشة بخصر مطاطي",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "13.74",
+    "oldPriceUsd": null,
+    "image": "images/c-burgundy-tulle-skirt.jpg",
+    "badge": null,
+    "description": "تنورة تول عنابية بعدة طبقات وخصر مطاطي مريح، تُلبس مع قميص أبيض أو بلوزة.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 206
+  },
+  {
+    "slug": "velvet-princess-gold",
+    "nameAr": "فستان أميرة قطيفة بأكمام ذهبية",
+    "subtitleAr": "قطيفة عنابية بصدر وأكمام ذهبية",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "46.70",
+    "oldPriceUsd": null,
+    "image": "images/c-velvet-princess-gold.jpg",
+    "badge": "الأكثر طلباً",
+    "description": "فستان أميرة طويل من القطيفة العنابية بصدر ذهبي وأكمام واسعة، مع طوق للشعر.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 207
+  },
+  {
+    "slug": "burgundy-pinafore",
+    "nameAr": "فستان مريلة بقميص أبيض",
+    "subtitleAr": "فستان مريلة عنابي مع قميص بفيونكة",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "23.35",
+    "oldPriceUsd": null,
+    "image": "images/c-burgundy-pinafore.jpg",
+    "badge": null,
+    "description": "فستان مريلة عنابي بكسرات يُلبس فوق قميص أبيض بياقة كشكش وفيونكة.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 208
+  },
+  {
+    "slug": "burgundy-lace-dress",
+    "nameAr": "فستان دانتيل عنابي (بنات)",
+    "subtitleAr": "دانتيل عنابي بتطريز كريمي",
+    "category": "تشكيلة العنابي",
+    "fabric": "قماش ناعم بتشطيب فاخر",
+    "ages": "3 – 12 سنة",
+    "sizes": [
+      "3",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "colors": [
+      {
+        "name": "عنابي",
+        "hex": "#7A1F2B"
+      }
+    ],
+    "priceUsd": "45.33",
+    "oldPriceUsd": null,
+    "image": "images/c-burgundy-lace-dress.jpg",
+    "badge": "جديد",
+    "description": "فستان دانتيل عنابي طويل بأكمام واسعة وحواف مطرّزة باللون الكريمي.",
+    "care": "غسيل يدوي بماء بارد، لا يُعصر، يُكوى على حرارة منخفضة من الداخل.",
+    "stock": 20,
+    "featured": false,
+    "sort": 209
+  },
 ];
 
 export async function ensureSeed() {
   const countryCount = Number(
     (await db.execute(sql`select count(*)::int as c from countries`)).rows[0]?.c ?? 0,
   );
-  if (countryCount === 0) {
-    await db.insert(countries).values(COUNTRY_ROWS).onConflictDoNothing();
+  if (countryCount < COUNTRY_ROWS.length) {
+    await db.insert(countries).values(COUNTRY_ROWS).onConflictDoNothing({ target: countries.code });
   }
 
   const productCount = Number(
@@ -1020,10 +1342,32 @@ export async function ensureSeed() {
   const slugs = PRODUCT_ROWS.map((row) => row.slug);
   await db.delete(products).where(notInArray(products.slug, slugs));
 
-  if (productCount < PRODUCT_ROWS.length) {
-    // Adds any catalogue items that are new since the last seed; existing rows are left as they are.
-    await db.insert(products).values(PRODUCT_ROWS).onConflictDoNothing({ target: products.slug });
-  }
+  // Upsert the catalogue so new items appear and price / text changes reach existing rows.
+  // Stock is left alone once a product exists.
+  void productCount;
+  await db
+    .insert(products)
+    .values(PRODUCT_ROWS)
+    .onConflictDoUpdate({
+      target: products.slug,
+      set: {
+        nameAr: sql`excluded.name_ar`,
+        subtitleAr: sql`excluded.subtitle_ar`,
+        category: sql`excluded.category`,
+        fabric: sql`excluded.fabric`,
+        ages: sql`excluded.ages`,
+        sizes: sql`excluded.sizes`,
+        colors: sql`excluded.colors`,
+        priceUsd: sql`excluded.price_usd`,
+        oldPriceUsd: sql`excluded.old_price_usd`,
+        image: sql`excluded.image`,
+        badge: sql`excluded.badge`,
+        description: sql`excluded.description`,
+        care: sql`excluded.care`,
+        featured: sql`excluded.featured`,
+        sort: sql`excluded.sort`,
+      },
+    });
 }
 
 export type { OrderItem };
