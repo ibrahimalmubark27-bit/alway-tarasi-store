@@ -1,29 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { SocialRow, SOCIALS } from "@/components/SocialIcons";
+import { SocialRow, WHATSAPP_DISPLAY, WhatsAppIcon, whatsappLink } from "@/components/SocialIcons";
 import type { Country, Product } from "@/lib/catalog";
 import {
   CATEGORIES,
   deliveryFee,
   etaFor,
-  etaRange,
   formatLocal,
 } from "@/lib/catalog";
 
 type CartLine = { slug: string; size: string; color: string; qty: number };
-
-type OrderResult = {
-  ok: boolean;
-  code: string;
-  countryNameAr: string;
-  deliveryDays: string;
-  eta: string;
-  currencyAr: string;
-  totalUsd: number;
-  totalLocal: number;
-};
 
 const SIZE_ROWS = [
   { size: "3", age: "3 سنوات", height: "92 – 98", chest: "54", waist: "51" },
@@ -257,18 +245,6 @@ export default function StoreFront({
   const [selColor, setSelColor] = useState<string>("");
   const [qty, setQty] = useState(1);
   const [cartOpen, setCartOpen] = useState(false);
-  const [stage, setStage] = useState<"cart" | "checkout" | "done">("cart");
-  const [result, setResult] = useState<OrderResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    city: "",
-    address: "",
-    notes: "",
-    payment: "cod",
-  });
 
   const country = useMemo(
     () => countries.find((c) => c.code === countryCode) ?? countries[0],
@@ -347,7 +323,6 @@ export default function StoreFront({
     setSelSize(p.sizes[Math.floor(p.sizes.length / 2)]);
     setSelColor(p.colors[0]?.name ?? "");
     setQty(1);
-    setError(null);
   }, []);
 
   const addLine = useCallback((product: Product, size: string, color: string, quantity: number) => {
@@ -363,7 +338,6 @@ export default function StoreFront({
       return [...prev, { slug: product.slug, size, color, qty: quantity }];
     });
     setOpenSlug(null);
-    setStage("cart");
     setCartOpen(true);
   }, []);
 
@@ -377,39 +351,26 @@ export default function StoreFront({
 
   const removeLine = (index: number) => setCart((prev) => prev.filter((_, i) => i !== index));
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          countryCode: country.code,
-          items: lines.map((x) => ({
-            slug: x.line.slug,
-            size: x.line.size,
-            color: x.line.color,
-            qty: x.line.qty,
-          })),
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data?.error ?? "تعذّر إتمام الطلب، الرجاء المحاولة مرة أخرى.");
-        return;
-      }
-      setResult(data as OrderResult);
-      setStage("done");
-      setCart([]);
-    } catch {
-      setError("تعذّر الاتصال بالخادم، الرجاء المحاولة مرة أخرى.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  /* the order goes out as a WhatsApp message: the store takes orders on WhatsApp only */
+  const orderMessage = (() => {
+    const rows = lines.map(
+      (x, i) =>
+        `${i + 1}. ${x.product.nameAr} · المقاس ${x.line.size} · ${x.line.color} · العدد ${x.line.qty} · ${formatLocal(
+          x.product.priceUsd * x.line.qty,
+          country,
+        )}`,
+    );
+    return [
+      "السلام عليكم، أبغى أطلب:",
+      ...rows,
+      "",
+      `التوصيل: ${shipping === 0 ? "مجاني" : formatLocal(shipping, country)}`,
+      `الإجمالي: ${formatLocal(total, country)}`,
+      "",
+      "الاسم:",
+      "المنطقة والعنوان:",
+    ].join("\n");
+  })();
 
   const active = products.find((p) => p.slug === openSlug) ?? null;
   const anim = (delay = 0) =>
@@ -449,10 +410,7 @@ export default function StoreFront({
             </span>
             <button
               type="button"
-              onClick={() => {
-                setStage("cart");
-                setCartOpen(true);
-              }}
+              onClick={() => setCartOpen(true)}
               className="btn-ghost px-4 py-2 text-[13px]"
             >
               السلة (<span className="num">{count}</span>)
@@ -862,30 +820,20 @@ export default function StoreFront({
 
             <div className="lg:col-span-3">
               <h3 className="text-[15px] text-marigold">تواصل معنا</h3>
-              <ul className="mt-5 space-y-3 text-[13.5px] text-paper/80">
-                <li>
-                  واتساب: <span className="num">+974 0000 0000</span>
-                </li>
-                <li>البريد: hello@alwaytarasi.com</li>
-                <li>الدوحة، قطر — متجر أونلاين</li>
-              </ul>
-
-              <h3 className="mt-9 text-[15px] text-marigold">تابعونا</h3>
-              <SocialRow className="mt-4" size={42} tone="dark" />
-              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-paper/60">
-                {SOCIALS.slice(0, 3).map((s) => (
-                  <li key={s.name}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="transition-colors hover:text-marigold"
-                    >
-                      {s.name} · {s.handle}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-5 text-[13.5px] leading-[1.9] text-paper/80">
+                الطلب والاستفسار على الواتساب فقط.
+              </p>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-4 inline-flex items-center gap-3 border border-paper/25 px-4 py-2.5 text-[14px] transition-colors hover:border-marigold hover:bg-marigold hover:text-ink"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                واتساب: <span className="num" dir="ltr">{WHATSAPP_DISPLAY}</span>
+              </a>
+              <SocialRow tone="dark" size={38} className="mt-4" />
+              <p className="mt-4 text-[13px] text-paper/60">الدوحة، قطر — متجر أونلاين</p>
             </div>
 
             <div className="lg:col-span-2">
@@ -1108,14 +1056,10 @@ export default function StoreFront({
               <div className="flex items-center justify-between border-b border-rule px-6 py-5">
                 <div>
                   <p className="eyebrow text-[10px] text-pomegranate">
-                    {stage === "done" ? "تمّ الطلب" : stage === "checkout" ? "بيانات التوصيل" : "سلّة الطلب"}
+                    سلّة الطلب
                   </p>
                   <h2 className="mt-1.5 text-[22px]">
-                    {stage === "done"
-                      ? "شكراً لك"
-                      : stage === "checkout"
-                        ? "أين نرسل الطلب؟"
-                        : "قطع اخترتها"}
+                    قطع اخترتها
                   </h2>
                 </div>
                 <button
@@ -1129,37 +1073,7 @@ export default function StoreFront({
               </div>
 
               <div className="flex-1 overflow-y-auto px-6 py-6">
-                {stage === "done" && result ? (
-                  <div>
-                    <div className="stamp px-6 py-6 rotate-[-1.5deg]">
-                      <p className="eyebrow text-[10px] text-pomegranate-dark">رقم الطلب</p>
-                      <p className="num mt-2 text-[28px] leading-none">{result.code}</p>
-                      <p className="mt-3 text-[13px] text-ink/80">
-                        {result.countryNameAr} · {result.deliveryDays}
-                      </p>
-                      <p className="mt-1 text-[13px] text-ink/80">
-                        الوصول المتوقّع: <span className="num">{result.eta}</span>
-                      </p>
-                      <p className="mt-3 text-[15px] font-semibold">
-                        <span className="num">{formatLocal(result.totalUsd, country)}</span>
-                      </p>
-                    </div>
-                    <p className="mt-8 text-[13.5px] leading-[2] text-ink-soft">
-                      سيتواصل معك فريقنا خلال ساعات عمل واحدة لتأكيد العنوان. احتفظ برقم الطلب
-                      للمتابعة على الواتساب.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setStage("cart");
-                        setCartOpen(false);
-                      }}
-                      className="btn-ghost mt-8 w-full px-6 py-3 text-[14px]"
-                    >
-                      متابعة التسوّق
-                    </button>
-                  </div>
-                ) : lines.length === 0 ? (
+                {lines.length === 0 ? (
                   <div className="border border-dashed border-rule px-6 py-14 text-center">
                     <p className="font-display text-[20px]">السلّة فارغة</p>
                     <p className="mt-2.5 text-[13px] leading-relaxed text-stone">
@@ -1173,7 +1087,7 @@ export default function StoreFront({
                       تصفّح الكتالوج
                     </button>
                   </div>
-                ) : stage === "cart" ? (
+                ) : (
                   <div>
                     <ul className="space-y-5">
                       {lines.map((x, i) => (
@@ -1247,139 +1161,21 @@ export default function StoreFront({
                       </p>
                     </div>
                   </div>
-                ) : (
-                  <form onSubmit={submit} className="space-y-6">
-                    <div>
-                      <label className="eyebrow text-[10px] text-stone" htmlFor="f-name">الاسم الكامل</label>
-                      <input
-                        id="f-name"
-                        className="field mt-2"
-                        placeholder="مثال: سارة أحمد الطيب"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="eyebrow text-[10px] text-stone" htmlFor="f-phone">رقم الهاتف</label>
-                      <input
-                        id="f-phone"
-                        className="field num mt-2"
-                        placeholder="+974 5xxx xxxx"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="eyebrow text-[10px] text-stone" htmlFor="f-city">المدينة</label>
-                      <select
-                        id="f-city"
-                        className="field mt-2"
-                        value={form.city}
-                        onChange={(e) => setForm({ ...form, city: e.target.value })}
-                        required
-                      >
-                        <option value="">اختر المدينة</option>
-                        {country.cities.map((c) => (
-                          <option key={c} value={c}>{c}</option>
-                        ))}
-                        <option value="مدينة أخرى">مدينة أخرى</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="eyebrow text-[10px] text-stone" htmlFor="f-address">العنوان بالتفصيل</label>
-                      <textarea
-                        id="f-address"
-                        className="field mt-2 min-h-[80px] resize-y"
-                        placeholder="الحي، الشارع، رقم البناية، الطابق، علامة مميّزة"
-                        value={form.address}
-                        onChange={(e) => setForm({ ...form, address: e.target.value })}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="eyebrow text-[10px] text-stone" htmlFor="f-notes">ملاحظات (اختياري)</label>
-                      <textarea
-                        id="f-notes"
-                        className="field mt-2 min-h-[60px] resize-y"
-                        placeholder="وقت مناسب للاتصال، هدية، لون بديل…"
-                        value={form.notes}
-                        onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                      />
-                    </div>
-
-                    <div>
-                      <p className="eyebrow text-[10px] text-stone">طريقة الدفع</p>
-                      <div className="mt-3 grid grid-cols-2 gap-2">
-                        {[
-                          { v: "cod", t: "الدفع عند الاستلام" },
-                          { v: "transfer", t: "تحويل مصرفي" },
-                        ].map((opt) => (
-                          <button
-                            key={opt.v}
-                            type="button"
-                            onClick={() => setForm({ ...form, payment: opt.v })}
-                            aria-pressed={form.payment === opt.v}
-                            className={`border px-3 py-2.5 text-[12.5px] transition-colors ${
-                              form.payment === opt.v
-                                ? "border-ink bg-marigold/30"
-                                : "border-rule hover:border-ink"
-                            }`}
-                          >
-                            {opt.t}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="border-t border-rule pt-5">
-                      <div className="flex items-center justify-between text-[13px]">
-                        <span className="text-stone">التوصيل</span>
-                        <span className="num">
-                          {shipping === 0 ? "مجاني" : formatLocal(shipping, country)}
-                        </span>
-                      </div>
-                      <div className="mt-2 flex items-center justify-between">
-                        <span className="text-[15px]">المطلوب دفعه</span>
-                        <span className="num text-[19px] font-semibold">{formatLocal(total, country)}</span>
-                      </div>
-                      <p className="mt-2 text-[11.5px] text-stone">
-                        الوصول المتوقّع: <span className="num">{etaRange(country)}</span>
-                      </p>
-                    </div>
-
-                    {error && (
-                      <p className="border border-pomegranate bg-pomegranate-wash px-4 py-3 text-[12.5px] text-pomegranate-dark">
-                        {error}
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="btn-primary w-full px-6 py-3.5 text-[15px]"
-                    >
-                      {submitting ? "جارٍ الإرسال…" : "تأكيد الطلب"}
-                    </button>
-                  </form>
                 )}
               </div>
 
-              {stage === "cart" && lines.length > 0 && (
+              {lines.length > 0 && (
                 <div className="border-t border-rule px-6 py-5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setError(null);
-                      setStage("checkout");
-                    }}
-                    className="btn-primary w-full px-6 py-3.5 text-[15px]"
+                  <a
+                    href={whatsappLink(orderMessage)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="btn-primary flex w-full items-center justify-center gap-2 px-6 py-3.5 text-[15px]"
                   >
-                    إتمام الطلب · <span className="num">{formatLocal(total, country)}</span>
-                  </button>
-                  <p className="mt-3 text-center text-[11px] text-stone">
-                    لن تُطلب أي بيانات دفع إلكتروني — الدفع عند الاستلام.
+                    اطلب عبر الواتساب · <span className="num">{formatLocal(total, country)}</span>
+                  </a>
+                  <p className="mt-3 text-center text-[11px] leading-relaxed text-stone">
+                    يفتح الواتساب برسالة فيها طلبك، أضف اسمك وعنوانك وأرسلها. الدفع عند الاستلام.
                   </p>
                 </div>
               )}

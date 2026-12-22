@@ -102,36 +102,39 @@ export type Social = {
   Icon: (p: IconProps) => ReactElement;
 };
 
+/* The store takes orders and questions on WhatsApp only: no other channels yet. */
+export const WHATSAPP_NUMBER = "97433512416";
+export const WHATSAPP_DISPLAY = "+974 3351 2416";
+
+export function whatsappLink(text?: string) {
+  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+  return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+}
+
 export const SOCIALS: Social[] = [
   {
-    name: "إنستغرام",
-    handle: "@alwaytarasi",
-    href: "https://instagram.com/alwaytarasi",
-    Icon: InstagramIcon,
-  },
-  {
-    name: "فيسبوك",
-    handle: "/alwaytarasi",
-    href: "https://facebook.com/alwaytarasi",
-    Icon: FacebookIcon,
-  },
-  {
     name: "واتساب",
-    handle: "+974 0000 0000",
-    href: "https://wa.me/97400000000",
+    handle: WHATSAPP_DISPLAY,
+    href: whatsappLink(),
     Icon: WhatsAppIcon,
   },
   {
+    name: "انستقرام",
+    handle: "@party.time.qatar",
+    href: "https://www.instagram.com/party.time.qatar",
+    Icon: InstagramIcon,
+  },
+  {
     name: "تيك توك",
-    handle: "@alwaytarasi",
-    href: "https://tiktok.com/@alwaytarasi",
+    handle: "@party.time.qatar",
+    href: "https://www.tiktok.com/@party.time.qatar",
     Icon: TikTokIcon,
   },
   {
-    name: "إكس",
-    handle: "@alwaytarasi",
-    href: "https://x.com/alwaytarasi",
-    Icon: XIcon,
+    name: "فيسبوك",
+    handle: "Party Time Qatar",
+    href: "https://www.facebook.com/profile.php?id=100063753368500",
+    Icon: FacebookIcon,
   },
 ];
 
